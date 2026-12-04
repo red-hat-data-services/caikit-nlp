@@ -20,6 +20,16 @@ metadata:
   name: caikit-nlp-on-pull-request-86395
   namespace: rhoai-tenant
 spec:
+  timeout: 3h0m0s
+  taskRunSpecs:
+    - pipelineTaskName: rpms-signature-scan
+      computeResources:
+        requests:
+          cpu: 2600m
+          memory: 512Mi
+        limits:
+          cpu: 2600m
+          memory: 512Mi
   params:
   - name: git-url
     value: '{{source_url}}'
@@ -27,10 +37,13 @@ spec:
     value: '{{revision}}'
   - name: output-image
     value: quay.io/rhoai/pull-request-pipelines:caikit-tgis-serving-{{revision}}
-  - name: additional-tags
+  - name: additional-labels
     value:
     - version=on-pr-{{revision}}
     - io.openshift.tags=caikit-nlp
+  - name: additional-tags
+    value:
+    - on-pr-{{revision}}
   - name: dockerfile
     value: Dockerfile
   - name: path-context
