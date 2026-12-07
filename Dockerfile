@@ -57,4 +57,7 @@ ENV RUNTIME_LIBRARY=caikit_nlp
 VOLUME ["/caikit/"]
 WORKDIR /caikit
 
+# Quick functional check - the python resolver misses runtime constraints.
+RUN python -c "import caikit_nlp"
+
 CMD ["python"]
